@@ -13,7 +13,7 @@ private val LightColors = lightColorScheme(
     onPrimary = Color.White,
     primaryContainer = EmeraldContainer,
     onPrimaryContainer = OnEmeraldContainer,
-    secondary = valRoyalBlue,
+    secondary = RoyalBlue,
     onSecondary = Color.White,
     secondaryContainer = RoyalBlueContainer,
     background = SurfaceLight,
@@ -37,4 +37,3 @@ fun SmartGroceryLedgerTheme(
         )
     }
 }
-```
