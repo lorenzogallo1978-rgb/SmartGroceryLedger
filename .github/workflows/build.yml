@@ -1,0 +1,67 @@
+name: Build Smart Grocery Ledger APK
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    tags:
+      - 'v*'
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-android-apk:
+    name: Compile & Package Android APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Checkout Repository Code
+        uses: actions/checkout@v4
+
+      - name: 2. Set up JDK 17 (Temurin) with Gradle Cache
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'gradle'
+
+      - name: 3. Download gradle-wrapper.jar Automatically if Missing
+        run: |
+          mkdir -p gradle/wrapper
+          if [ ! -f gradle/wrapper/gradle-wrapper.jar ]; then
+            echo "Downloading official gradle-wrapper.jar..."
+            curl -L -s -o gradle/wrapper/gradle-wrapper.jar https://raw.githubusercontent.com/gradle/gradle/v8.9.0/gradle/wrapper/gradle-wrapper.jar
+          fi
+
+      - name: 4. Fix Line Endings & Grant Execute Permission to gradlew
+        run: |
+          sed -i 's/\r$//' gradlew
+          chmod +x gradlew
+
+      - name: 5. Build Debug APK using Gradle Wrapper
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: 6. Rename APK for Easy Identification
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/SmartGroceryLedger-v1.0.0-debug.apk
+
+      - name: 7. Upload APK as Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SmartGroceryLedger-APK
+          path: app/build/outputs/apk/debug/SmartGroceryLedger-v1.0.0-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: 8. Create GitHub Release Automatically on Tag Push
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: app/build/outputs/apk/debug/SmartGroceryLedger-v1.0.0-debug.apk
+          generate_release_notes: true
