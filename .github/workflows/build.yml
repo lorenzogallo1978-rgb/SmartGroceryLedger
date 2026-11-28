@@ -39,8 +39,9 @@ jobs:
             curl -L -s -o gradle/wrapper/gradle-wrapper.jar https://raw.githubusercontent.com/gradle/gradle/v8.9.0/gradle/wrapper/gradle-wrapper.jar
           fi
 
-      - name: 4. Fix Line Endings & Grant Execute Permission to gradlew
+      - name: 4. Clean Accidental Markdown Backticks & Fix Line Endings
         run: |
+          find . -type f \( -name "*.kt" -o -name "*.kts" -o -name "*.xml" -o -name "*.pro" -o -name "*.toml" -o -name "*.properties" \) -exec sed -i '/^[[:space:]]*```/d' {} +
           sed -i 's/\r$//' gradlew
           chmod +x gradlew
 
