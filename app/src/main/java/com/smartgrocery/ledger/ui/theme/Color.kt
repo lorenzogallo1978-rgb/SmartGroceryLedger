@@ -7,7 +7,7 @@ val EmeraldSecondary = Color(0xFF138A63)
 val EmeraldContainer = Color(0xFFD6F5E8)
 val OnEmeraldContainer = Color(0xFF053826)
 
-valRoyalBlue = Color(0xFF1565C0)
+val RoyalBlue = Color(0xFF1565C0)
 val RoyalBlueContainer = Color(0xFFD8E8FF)
 
 val DebtRed = Color(0xFFC62828)
@@ -21,4 +21,3 @@ val SupplierOrangeLight = Color(0xFFFFF3E0)
 
 val SurfaceLight = Color(0xFFF7FAF8)
 val CardWhite = Color(0xFFFFFFFF)
-```
