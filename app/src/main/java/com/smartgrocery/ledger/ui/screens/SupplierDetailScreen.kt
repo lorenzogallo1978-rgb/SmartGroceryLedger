@@ -122,7 +122,7 @@ fun SupplierDetailScreen(
                         style = MaterialTheme.typography.bodyMedium
                     )
                     Text(
-                        text = "${PdfExportHelper.formatAmount(details.remainingBalance)} ر.س",
+                        text = "${PdfExportHelper.formatAmount(details.remainingBalance)} ₺",
                         style = MaterialTheme.typography.headlineMedium,
                         color = if (details.remainingBalance > 0) SupplierOrange else PaymentGreen,
                         fontWeight = FontWeight.ExtraBold
