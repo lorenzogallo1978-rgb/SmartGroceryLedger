@@ -5,7 +5,7 @@
     <string name="customers_title">الزبائن</string>
     <string name="suppliers_title">الموردين</string>
     <string name="settings_title">الإعدادات والنسخ الاحتياطي</string>
-    <string name="currency_symbol">ر.س</string>
+    <string name="currency_symbol">₺</string>
     <string name="backup_channel_name">تنبيهات النسخ الاحتياطي</string>
     <string name="backup_channel_desc">إشعارات حالة النسخ الاحتياطي اليومي للبريد الإلكتروني</string>
 </resources>
