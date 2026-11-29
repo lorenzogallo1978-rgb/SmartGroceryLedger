@@ -213,7 +213,7 @@ private fun SupplierItemCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
-                    text = "${PdfExportHelper.formatAmount(balance)} ر.س",
+                    text = "${PdfExportHelper.formatAmount(balance)} ₺",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.ExtraBold,
                     color = balanceColor
