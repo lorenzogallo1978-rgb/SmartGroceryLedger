@@ -317,7 +317,7 @@ private fun SummaryBalanceCard(
             }
             Spacer(modifier = Modifier.height(10.dp))
             Text(
-                text = "${PdfExportHelper.formatAmount(amount)} ر.س",
+                text = "${PdfExportHelper.formatAmount(amount)} ₺",
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.ExtraBold,
                 color = contentColor
