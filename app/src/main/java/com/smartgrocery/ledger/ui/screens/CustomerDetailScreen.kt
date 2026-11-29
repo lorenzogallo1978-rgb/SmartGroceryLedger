@@ -124,7 +124,7 @@ fun CustomerDetailScreen(
                         color = MaterialTheme.colorScheme.onPrimaryContainer
                     )
                     Text(
-                        text = "${PdfExportHelper.formatAmount(details.remainingBalance)} ر.س",
+                        text = "${PdfExportHelper.formatAmount(details.remainingBalance)} ₺",
                         style = MaterialTheme.typography.headlineMedium,
                         color = if (details.remainingBalance > 0) DebtRed else PaymentGreen,
                         fontWeight = FontWeight.ExtraBold
